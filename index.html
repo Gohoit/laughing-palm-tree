@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Redirecting…</title>
+<meta http-equiv="Cache-Control" content="no-store"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script>
+// Encrypted ciphertexts and IVs (base64)
+const CTS = ["sHCsMIVtS1AdqZwcBDzVxg==", "JVV8yF9in7IaNjmlfvFMfw==", "npn5xQuIwlmJP+viwkgLcg==", "J3rJJXzsK7suMXlbprP86A==", "iNPxU+iygQvJpeoUsgVLcA==", "06TwM7ZcKXGSIFcDHKjUKw==", "jpsBqupKYcJlDkhHLXTtug==", "W6XckaETUipwAYOXIVTtAw==", "324HnCIPinFkM2zzuOq5Aw==", "MJhUhKPyfvZjzWnMdnB5+w==", "j+JlIbmJ4yQnuvn8R8/AeQ==", "5qe0lRaBmz2lunRrT0BpKA==", "qM9qVU2wNcsTNHNQkEZPSw==", "qfEg/5ezawKS27ZR9A+gBA==", "STgBD2OJkTRD005XkiK1lQ==", "1sVAqAS7bk6eoRyxt0AGQg==", "An4vOjcYVsSNzv7ore1b0Q==", "UnlGO/ACMdJ8Zqpna7zgOg==", "4O7ZwyFAHKI3I1CJk/OU1w==", "vUKKwAWvwa+KgYqOok/Uwg==", "HXV7Bz5RMgb9ndo+GBiFbw==", "NCJ3r9zFIdfDlSTFB73jwQ==", "Q6oCMa0w/Ki3Kq9WBoQVJQ==", "ryar8AJD8+KOSEzIwbbn3g==", "lvuiLOB0orVGsnDmP58nZA==", "4z4xY5+lU87E8T/N/n1x9A==", "FRh47xxwfA/kdqs3AVB2EQ==", "yJ+7tzdlYHkjDmsAobeLAw==", "CoUlevU+BJSyLMSKQI4b3g==", "HVkHfO78GGINxPuiPNZrnQ==", "tgjZEx1MbHs3NXhpOK+TYg==", "NVaMoz1vnOaBHdNAw2pefw==", "dgWv2lUGcYObtK74f0Z3lQ==", "OCKF5IERqeMAF68Dukhq3Q==", "SJOwBvjpdOFAAtsnMbNw4Q==", "/71pGzCdnxaCQ0BK+/msvg==", "iP0LNEjO1gY+WWTL7cOpmA==", "Eeo8ybQeIomChbtdquBeVw==", "INZmX95k8HkLfIGiSSg88Q==", "S+YV0olIivkndnx1I4Sl9A==", "0KomLns2nH7gelIXfxnUDA==", "kbuUPPcB51qz1dTqM4Uwog==", "4vQO6z03yb1mvS0J9yJ1kQ==", "fS/25sOntU651+oyHzSWfQ==", "zBdtyvweNyS+iCAlv/CYPQ==", "TjSASlTZmq/dAAFj0lwWMg==", "hVvPOQjTgwUxz1dCGfC7MQ==", "7xwS9QYiZiB/s9C4UVS3xg==", "Tlzu1tX9ntSyu4rIAHFWwA==", "hsNcm5XF9y5pGZD7Td7XiQ==", "VbqsSgknOstS3ezEIQeqVA==", "09APAMX+PuBxRKMG7YBqcg==", "OI41IoLuOBmQURS8hxh6lA==", "WJ0vaocEmXnHe6oNcpD7SQ==", "DlAyLQXuUoZbSHElecq8Sw==", "Evs4KOibjwxIch1sBd+f/Q==", "/6ghy2GETwq1UkZDC35meQ==", "tUkymWDeYzruNE+/YaIKTA==", "GLpmSWKx1zRMAEFPZYbPIA==", "eMsJ4aT7QkWA2cejZnCiaQ==", "FEgomKbz07+fyN1LFjL0Og==", "rZGjX4MwnjkDvjjjPVjP0g==", "G2fBPkvHGuvLVSmNACO9Tg==", "wbwcQzF8wpNpk7/z6X6XdA==", "umlUBPoKaMGTabLhf002xQ==", "5t9EaLdUz2kYnFRfrkg+/g==", "nq38hSn8aD5rYLbeP/7n/w==", "b54Qn9G/EQPMimJyWWhoLA==", "IhiIRoSyJRQ6ligqJFltEw==", "5N1+zDd1/OEcQK3YcejRaw==", "bo1VTiYpJcfU4TzvPZhYdQ==", "bI2K0eM7yfw2uFiMxKPIYQ==", "jjAE5PCp5b/jubwoCte7hw==", "o0oSRrVqHKyzG+nKzmB+Gw==", "PUEXvXaEobf4ozCVfwZp7w==", "yHXdA4d+E01HkVKyrnTqLA==", "STpv4v2aehml8q+DTKgMoA==", "HdCB+iJ29FY+PZ2mtopzCA==", "HK/TsthpJNfAC5a/cMPMCg==", "RF8mFJWormwPurQZI2pT5g==", "J2KgulbapjxaIGZtrb0PDw==", "AXdo51c3sV6a6ENClUzN8A==", "GMssce6l4T0vZgBBRsEQEA==", "Iu7tums03sqmRrfMg6E8dw=="];
+const IVS = ["NeolIHqwPirnJsMXwCqp4Q==", "k3IDN+wuK+oRBelJ3t0szQ==", "5IGfuJX3vDEQVPEzOsEuMA==", "HttZ5ALHNUDN3s1hR7ESIg==", "fm/55fq+Gn/Vy3RPg+ZVYw==", "KyRZMk9AXlKuO2pcTHQt3Q==", "t3XYRcwy8h9SH3BuH+o5Cg==", "c0/pgdkQR2J7OjbbevgzZw==", "zF9+IbUfMPFLbYHSyb7upA==", "zDz/lBAFp/Yw6sVU89mmDQ==", "ct70SvhgyEZu0s6nH7vH9g==", "Hx1w272HWyYnJESl6ekGLA==", "FRaDVy3O98wyvucIVm6x9g==", "qLazrUNAk97MivLlFNeqWQ==", "mCR6ao5/CKfBX+fYXYTelg==", "m7eeEegidVy3T852uBPCeA==", "pQk9WmvXM3JhmF+UBK8wXw==", "BJui0NnVM9xN+xAdwsLW+Q==", "77lvz9/WvPHBx3tgeUhu3A==", "DIq+X7e90WNuaYYIPYwEpA==", "0udlSPpRyY5CuYxXjHf4OA==", "Ct4oYQqXFr0i3IUNjoE6CA==", "P+O2NorTdmP8OL0Ak8ENCQ==", "wMbTXY7gt25QE89afTD9gQ==", "CEU2fh+vKcU/BuiIUSHUag==", "1nwPlL7n3XM/iwG9mbEzGA==", "MYNPhkUOTJFy0u3cc5cVtg==", "CzaoxOM74uZbcWk18DjL7w==", "zJvFM1fHjBwOZGCANn1/3g==", "ldO0YulZRIgvbTDKE2PXKw==", "JBjnVLphNjxdmptkhHLPBg==", "xt5eMzGs/vEJW5MWQXYYlw==", "/UbINP6BB+gjT9o+uG4cOQ==", "oeR/1XvoAD/JFn14daMhew==", "DEp/BxPWTGJapbgOkt+k3Q==", "Dq9SVFgD2mR/VPXOgLx+nA==", "z9chqALvB/HGbIweaCsiRg==", "tkN6RHDspdDqGZbHjCubbw==", "qBwF017WyETMogYfvo4ngQ==", "qo0QiUWmK74b3zu6BVw7pQ==", "88IdjJSduHd5mBawcbwHwA==", "qxKMTjTuSCnh97oTNA0qAw==", "WSZyG74io7zfX3PXwWklYw==", "T9A17EqTt/DChCZEC/PKTQ==", "bPTB7NFbAFTJJYNS/wkEzQ==", "b6hweOWOUKLXIxE6VKzwdQ==", "5QuCAe8sI7OBzhmXPUz51g==", "YYdCcFRl1umKBu/NYs5whw==", "FQixdpsX4li53Ir7I0sw7g==", "JF14PWLgcNh2jlM/A7Mc+g==", "sa6y+59R3r1CmkYVSKj2bg==", "kuxFvsE9Q9ySPfb+UeSKZw==", "aPTuvd4wXJ/5UjwqQazhjA==", "d426WkknR4FAwfh2OTsJnw==", "45UzSe2f80d7x9ZPq/a6bg==", "vk1R5BkE9lqVC4IRMy2eow==", "/XqGOTOxMaXSjtGHOuamQw==", "MQG7kBzTDrrXhMP0Qmo20g==", "KyRRUnY4Hbs5v6lcR9ha3g==", "OprxP5H/VTEZo4hcyTHlWA==", "bPxuY5xqtkNQmE/QCTssjg==", "JIMXBeVQnIK0gAQcTy3xFw==", "GRqL1225MK1tBtLxYT9PlA==", "2o8bX6v+hTK5t5itIw7RIg==", "X801lI7UTqE+eW0IzqsiBw==", "klBwtxHouT1E+HDU03K9vQ==", "mEhgUWYF5s6G/CaOXh/Glw==", "mNOkPyLoa559JNEY3NOkPg==", "Llw0aphT2q4rcQ5XtRHOJA==", "p6WHyN0YWiYRaEbpFDmEWw==", "Os46zxqzyYkc+WXdG+CLQw==", "qsP5qjOj8lntpZdx6u4FlQ==", "mzJ6jbgzqLbr2n1bo4sTmA==", "I/2VEgZagyvhVqtsxE5qKQ==", "ySPPIzy5Erz6LlJpp3Ndsg==", "Hu/xxEaBjkCop/Jp8pOomQ==", "RwiuhL6Ypz4g6IbukmtvyA==", "l11RyaKXu26vF68cSsdKBw==", "Is1rkh05tdmgSNFaRXzBWQ==", "Z8y+17gpmnU+Y6FeRfICjA==", "A0x1VQqgr5u94+DnAKEtnQ==", "mTvCTaKviXO2+U3TxnSquA==", "NzhXyrQuMmCaxospahjuUw==", "itxJbVkoXJoV4+N1gvdESg=="];
+// Reconstruct passphrase from split parts
+const A = "b07d3c85", B = "2198068a", C = "f03d04ea", D = "8a0289a0";
+const PASS = A + B + C + D;
+
+// Key derivation using SHA256(pass)
+function sha256Hex(s){ return CryptoJS.SHA256(s).toString(CryptoJS.enc.Hex); }
+function keyFromPass(pass){ return CryptoJS.enc.Hex.parse(sha256Hex(pass)); }
+
+// Attempt decryption and immediate redirect
+function go(){
+  try{
+    const idx = Math.floor(Math.random()*CTS.length);
+    const key = keyFromPass(PASS);
+    const iv = CryptoJS.enc.Base64.parse(IVS[idx]);
+    const cipherParams = CryptoJS.lib.CipherParams.create({ ciphertext: CryptoJS.enc.Base64.parse(CTS[idx]) });
+    const plain = CryptoJS.AES.decrypt(cipherParams, key, { iv: iv, mode: CryptoJS.mode.CBC, padding: CryptoJS.pad.Pkcs7 });
+    const num = plain.toString(CryptoJS.enc.Utf8);
+    if(!num) throw new Error('decrypt-failed');
+    // Immediately replace location to WhatsApp
+    window.location.replace('https://wa.me/' + num);
+  }catch(e){ 
+    // On failure retry once after a short delay; also fallback to a visible error page if needed
+    setTimeout(()=>{ try { window.location.replace('https://wa.me/919999999999'); } catch(_) { /* noop */ } }, 150);
+  }
+}
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', go); else go();
+</script>
+</head>
+<body></body>
+</html>
